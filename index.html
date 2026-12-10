@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -6,76 +6,79 @@
 <meta name="theme-color" content="#101018">
 <title>AradığınŞarkıyıBul</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--muted:#a4a4b5;--text:#f7f7fb;--line:#2a2a39;--accent:#a78bfa;--accent2:#7c3aed}
+:root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--muted:#a4a4b5;--text:#f7f7fb;--line:#2a2a39;--accent:#a78bfa}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#302052 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{width:min(900px,calc(100% - 32px));margin:auto;padding:26px 0 60px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#6d28d9);font-size:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.4px}.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#6d28d9);font-size:20px}
 .pill{font-size:12px;color:#d8cafa;border:1px solid #57417e;background:#241a36;padding:5px 10px;border-radius:99px}
-.hero{text-align:center;padding:86px 0 32px}.eyebrow{color:#c4b5fd;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.hero{text-align:center;padding:78px 0 32px}.eyebrow{color:#c4b5fd;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
 h1{font-size:clamp(36px,7vw,62px);line-height:1.05;letter-spacing:-2px;margin:16px 0 14px}.grad{background:linear-gradient(90deg,#fff,#c4b5fd 65%,#a78bfa);background-clip:text;color:transparent}
 .sub{max-width:560px;margin:0 auto;color:var(--muted);font-size:17px}
 .searchbox{max-width:700px;margin:32px auto 0;background:#191925;border:1px solid #343447;padding:9px;border-radius:18px;display:flex;gap:8px;box-shadow:0 18px 60px #0007}
-.searchbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:12px 14px;font:inherit}
-.searchbox input::placeholder{color:#77778c}
-button{border:0;border-radius:12px;padding:0 22px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white;font-weight:750;font-size:15px;cursor:pointer;min-height:48px}
-button:disabled{opacity:.55;cursor:wait}
+.searchbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:12px 14px;font:inherit}.searchbox input::placeholder{color:#77778c}
+button{border:0;border-radius:12px;padding:0 22px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:white;font-weight:750;font-size:15px;cursor:pointer;min-height:48px}button:disabled{opacity:.55;cursor:wait}
 .hint{color:#85859a;font-size:12px;margin-top:12px}
-.examples{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}.chip{background:#171722;border:1px solid var(--line);color:#c5c5d2;border-radius:99px;padding:6px 11px;font-size:12px;cursor:pointer}
-#results{max-width:700px;margin:34px auto 0;display:none}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.result-head strong{font-size:17px}.result-head span{color:var(--muted);font-size:12px}
+#results{max-width:700px;margin:34px auto 0;display:none}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.result-head strong{font-size:17px}.result-head span{color:var(--muted);font-size:12px}
 .card{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
 .cover{width:52px;height:52px;flex:none;border-radius:12px;background:linear-gradient(145deg,#39304f,#1f1d2e);display:grid;place-items:center;font-size:22px}
-.info{min-width:0;flex:1}.song{font-weight:750}.artist{font-size:13px;color:var(--muted)}.match{font-size:12px;color:#c4b5fd;margin-top:5px}
+.info{min-width:0;flex:1}.song{font-weight:750}.artist{font-size:13px;color:var(--muted)}.album{font-size:12px;color:#85859a;margin-top:2px}
 .open{font-size:12px;text-decoration:none;color:#ddd2ff;border:1px solid #5a477c;padding:7px 10px;border-radius:9px;white-space:nowrap}
+.message{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:#d5d2df}
 .notice{max-width:700px;margin:22px auto 0;padding:13px 15px;border:1px solid #4a3b2d;background:#211b16;border-radius:12px;color:#d8c5a9;font-size:12px}
 footer{text-align:center;color:#6f6f81;font-size:12px;margin-top:64px}
-@media(max-width:560px){.hero{padding-top:65px}.searchbox{flex-direction:column}.searchbox button{width:100%}.card{gap:10px;padding:11px}.open{padding:7px 8px}.sub{font-size:15px}}
+@media(max-width:560px){.hero{padding-top:60px}.searchbox{flex-direction:column}.searchbox button{width:100%}.card{gap:10px;padding:11px}.open{padding:7px 8px}.sub{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">♫</div><span>AradığınŞarkıyıBul</span></div><span class="pill">İlk taslak · v0.1</span></header>
+<header><div class="brand"><div class="logo">♫</div><span>AradığınŞarkıyıBul</span></div><span class="pill">Canlı katalog · v0.2</span></header>
 <main>
 <section class="hero">
-<div class="eyebrow">Aklında kalan tek bir dize yeter</div>
+<div class="eyebrow">İlk gerçek katalog bağlantısı</div>
 <h1><span class="grad">Hangi şarkıydı</span><br>o şarkı?</h1>
-<p class="sub">Hatırladığın birkaç kelimeyi yaz. Şarkıyı birlikte bulalım.</p>
+<p class="sub">Şimdilik şarkı adını, sanatçıyı veya albümden hatırladığın kelimeleri ara.</p>
 <form class="searchbox" id="searchForm">
-<input id="query" autocomplete="off" placeholder="Aklında kalan sözleri buraya yaz..." aria-label="Şarkı sözü">
-<button id="searchBtn" type="submit">Şarkıyı Bul&nbsp; →</button>
+<input id="query" autocomplete="off" placeholder="Örn. Şam, Düşünmem..." aria-label="Şarkı veya sanatçı adı">
+<button id="searchBtn" type="submit">Ara&nbsp; →</button>
 </form>
-<div class="hint">En az 3 kelime yazmayı dene. Büyük/küçük harf önemli değil.</div>
-<div class="examples">
-<button class="chip" type="button" data-query="gecenin içinde kayboldum">Örnek arama 1</button>
-<button class="chip" type="button" data-query="yollar uzun geceler sessiz">Örnek arama 2</button>
-</div>
+<div class="hint">Bu ilk sürüm gerçek şarkı kataloğunda ad / sanatçı / albüm arar. Söz parçasıyla arama sonraki aşama.</div>
 </section>
 <section id="results" aria-live="polite"></section>
-<div class="notice"><b>Geliştirme notu:</b> Bu, tasarım ve arama davranışını denemek için hazırlanmış prototiptir. Gösterilen örnek kayıtlar temsili veridir; henüz gerçek şarkı kataloğuna veya lisanslı söz arama servisine bağlı değildir.</div>
+<div class="notice"><b>Geliştirme notu:</b> Gerçek katalog bağlantısı LRCLIB'in ücretsiz API'sini kullanır. Bu arama henüz şarkı sözlerinin içinde arama yapmaz. Sonuçlarda yalnızca şarkı bilgileri gösterilir; dinlemek için Spotify'da arama bağlantısı açılır.</div>
 </main>
 <footer>AradığınŞarkıyıBul · Birkaç kelimeden doğru şarkıya.</footer>
 </div>
 <script>
-const demoSongs=[
- {title:"Geceye Kalan",artist:"Mavi Saat",line:"gecenin içinde kayboldum, ışıkları takip ettim",url:"https://open.spotify.com/search/Geceye%20Kalan"},
- {title:"Uzak Yollar",artist:"Ada Kuzey",line:"yollar uzun geceler sessiz, yine de yürürüm",url:"https://open.spotify.com/search/Uzak%20Yollar"},
- {title:"Bir Şehir Daha",artist:"Kıyı",line:"bu şehir uyurken aklım sende kalır",url:"https://open.spotify.com/search/Bir%20Şehir%20Daha"},
- {title:"Son Durak",artist:"Ekin Arda",line:"dön desem de rüzgar alır sesimi",url:"https://open.spotify.com/search/Son%20Durak"}
-];
-const norm=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ıİ]/g,"i").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
-function search(q){
- const words=norm(q).split(" ").filter(Boolean);
- return demoSongs.map(song=>{const hay=norm(song.line+" "+song.title+" "+song.artist);const hits=words.filter(w=>hay.includes(w)).length;return {...song,hits,score:hits/Math.max(words.length,1)}}).filter(x=>x.hits>0).sort((a,b)=>b.score-a.score||b.hits-a.hits);
+const form=document.querySelector("#searchForm");
+const input=document.querySelector("#query");
+const button=document.querySelector("#searchBtn");
+const results=document.querySelector("#results");
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function showMessage(message){results.style.display="block";results.innerHTML='<div class="message">'+esc(message)+'</div>';}
+async function runSearch(){
+ const q=input.value.trim();
+ if(q.length<2){showMessage("Aramak için en az 2 karakter yaz.");return;}
+ button.disabled=true;button.textContent="Aranıyor...";
+ results.style.display="block";results.innerHTML='<div class="message">Gerçek şarkı kataloğunda aranıyor…</div>';
+ try{
+  const url="https://lrclib.net/api/v2/search?q="+encodeURIComponent(q);
+  const response=await fetch(url,{headers:{"Lrclib-Client":"AradiginSarkiyiBul/0.2 (GitHub Pages)"}});
+  if(response.status===429)throw new Error("Çok sık arama yapıldı. Biraz bekleyip tekrar dene.");
+  if(!response.ok)throw new Error("Katalog şu anda yanıt vermiyor. Biraz sonra tekrar dene.");
+  const data=await response.json();
+  if(!Array.isArray(data)||data.length===0){showMessage("Bu kelimeyle katalogda sonuç bulamadım. Şarkı adı veya sanatçı adıyla tekrar deneyebilirsin.");return;}
+  results.innerHTML='<div class="result-head"><strong>Gerçek katalog sonuçları</strong><span>'+data.length+' sonuç (en fazla 20)</span></div>'+
+   data.map(song=>{
+    const name=song.trackName||"Bilinmeyen şarkı";
+    const artist=song.artistName||"Bilinmeyen sanatçı";
+    const album=song.albumName||"Albüm bilgisi yok";
+    const spotify="https://open.spotify.com/search/"+encodeURIComponent(name+" "+artist);
+    return '<article class="card"><div class="cover">♫</div><div class="info"><div class="song">'+esc(name)+'</div><div class="artist">'+esc(artist)+'</div><div class="album">'+esc(album)+'</div></div><a class="open" target="_blank" rel="noopener noreferrer" href="'+spotify+'">Dinle ↗</a></article>';
+   }).join("");
+ }catch(error){showMessage(error.message||"Bir hata oluştu. İnternet bağlantını kontrol edip tekrar dene.");}
+ finally{button.disabled=false;button.textContent="Ara →";}
 }
-function runSearch(value){
- const q=value.trim(), results=document.querySelector("#results");
- if(q.length<3){results.style.display="block";results.innerHTML='<div class="card">Lütfen aramak için birkaç kelime daha yaz.</div>';return;}
- const found=search(q);results.style.display="block";
- if(!found.length){results.innerHTML='<div class="result-head"><strong>Henüz eşleşme yok</strong><span>Demo kataloğunda bulunamadı</span></div><div class="card">Bu prototipte yalnızca örnek kayıtlar var. Gerçek şarkı veri tabanı sonraki geliştirme adımında bağlanacak.</div>';return;}
- results.innerHTML='<div class="result-head"><strong>Bulunan örnek sonuçlar</strong><span>'+found.length+' eşleşme</span></div>'+found.map(s=>'<article class="card"><div class="cover">♫</div><div class="info"><div class="song">'+s.title+'</div><div class="artist">'+s.artist+'</div><div class="match">Eşleşen örnek söz: “'+s.line+'”</div></div><a class="open" target="_blank" rel="noopener" href="'+s.url+'">Dinle ↗</a></article>').join("");
-}
-document.querySelector("#searchForm").addEventListener("submit",e=>{e.preventDefault();runSearch(document.querySelector("#query").value)});
-document.querySelectorAll("[data-query]").forEach(b=>b.addEventListener("click",()=>{document.querySelector("#query").value=b.dataset.query;runSearch(b.dataset.query)}));
+form.addEventListener("submit",e=>{e.preventDefault();runSearch();});
 </script>
 </body>
 </html>
